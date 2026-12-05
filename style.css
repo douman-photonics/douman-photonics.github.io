@@ -876,3 +876,21 @@ button:active {
     gap: 20px;
   }
 }
+
+/* PROJECT IMAGE */
+.project-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.04);
+}
