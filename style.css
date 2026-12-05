@@ -105,13 +105,19 @@ button:active {
    05. HEADER & BRAND
 ========================= */
 
+
+/* =========================
+   05. HEADER & BRAND
+========================= */
+
 .header {
   min-height: 88px;
   padding: 0 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--line);
+  background: #30251F;
+  border-bottom: 1px solid #49382F;
 }
 
 .logo {
@@ -119,7 +125,7 @@ button:active {
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: var(--ink);
+  color: #D8BFA5;
 }
 
 .logo::after {
@@ -132,7 +138,7 @@ button:active {
   font-weight: 600;
   letter-spacing: -3px;
   line-height: 1;
-  color: var(--ink);
+  color: #D8BFA5;
 }
 
 .logo-name {
@@ -141,11 +147,11 @@ button:active {
   font-weight: 600;
   letter-spacing: 2px;
   white-space: nowrap;
-  color: var(--ink);
+  color: #D8BFA5;
 }
 
 .logo:hover .logo-mark {
-  color: var(--accent);
+  color: #E8D5C1;
   transition: color .3s ease;
 }
 
@@ -157,18 +163,19 @@ button:active {
 .navigation a,
 .header-link {
   font-size: 12px;
-  color: var(--muted);
+  color: #D8BFA5;
   transition: color .3s ease;
 }
 
 .navigation a:hover,
 .header-link:hover {
-  color: var(--accent);
+  color: #FFFFFF;
 }
 
 .header-link {
   padding-bottom: 5px;
 }
+
 
 
 /* =========================
@@ -447,21 +454,23 @@ button:active {
 }
 
 
+
 /* =========================
    09. SEPARATOR
 ========================= */
 
 .separator {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  background: #30251F;
+  border-top: 1px solid #49382F;
+  border-bottom: 1px solid #49382F;
   padding: 20px 8%;
   display: flex;
   justify-content: space-between;
-  color: var(--muted);
+  color: #D8BFA5;
   font-size: 9px;
+  font-weight: 500;
   letter-spacing: 2px;
 }
-
 
 /* =========================
    10. GENERAL SECTIONS
