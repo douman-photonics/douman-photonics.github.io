@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
 :root {
   --cream: #f5f1e9;
@@ -9,6 +9,7 @@
   --muted: #777267;
   --line: #ded8cd;
   --accent: #9a8061;
+  --gold: #b69a72;
 }
 
 * {
@@ -33,6 +34,10 @@ a {
   text-decoration: none;
 }
 
+/* =========================
+   HEADER & BRAND IDENTITY
+========================= */
+
 .header {
   min-height: 88px;
   padding: 0 8%;
@@ -43,13 +48,32 @@ a {
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: -2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
 }
 
-.logo span {
+.logo-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -3px;
+  line-height: 1;
+}
+
+.logo-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.logo:hover .logo-mark {
   color: var(--accent);
+  transition: color .3s ease;
 }
 
 .navigation {
@@ -73,6 +97,10 @@ a {
   border-bottom: 1px solid var(--accent);
   padding-bottom: 5px;
 }
+
+/* =========================
+   HERO SECTION
+========================= */
 
 .hero {
   min-height: 660px;
@@ -106,6 +134,25 @@ a {
 .contact h2 span {
   color: var(--accent);
   font-style: italic;
+}
+
+.academic-position {
+  margin: 0 0 25px;
+}
+
+.academic-position p {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: var(--ink);
+}
+
+.academic-position span {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--accent);
 }
 
 .hero-description {
@@ -154,6 +201,10 @@ a {
   border-radius: 50%;
   margin-right: 9px;
 }
+
+/* =========================
+   HERO VISUAL
+========================= */
 
 .hero-visual {
   position: relative;
@@ -221,9 +272,20 @@ a {
   background: #8d765b;
 }
 
-.orb-one { top: 30px; left: 140px; }
-.orb-two { bottom: 40px; left: 45px; }
-.orb-three { right: 20px; top: 140px; }
+.orb-one {
+  top: 30px;
+  left: 140px;
+}
+
+.orb-two {
+  bottom: 40px;
+  left: 45px;
+}
+
+.orb-three {
+  right: 20px;
+  top: 140px;
+}
 
 .visual-caption {
   position: absolute;
@@ -237,6 +299,10 @@ a {
   color: var(--muted);
 }
 
+/* =========================
+   SEPARATOR
+========================= */
+
 .separator {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -247,6 +313,10 @@ a {
   font-size: 9px;
   letter-spacing: 2px;
 }
+
+/* =========================
+   GENERAL SECTIONS
+========================= */
 
 .section {
   padding: 120px 8%;
@@ -262,6 +332,10 @@ a {
   margin-top: 18px;
   letter-spacing: -1.5px;
 }
+
+/* =========================
+   ABOUT
+========================= */
 
 .about {
   display: grid;
@@ -285,6 +359,10 @@ a {
   margin-top: 25px;
   max-width: 600px;
 }
+
+/* =========================
+   RESEARCH
+========================= */
 
 .research {
   background: var(--cream);
@@ -336,6 +414,10 @@ a {
   color: var(--accent);
 }
 
+/* =========================
+   PROJECTS
+========================= */
+
 .project-intro {
   display: flex;
   justify-content: space-between;
@@ -385,8 +467,11 @@ a {
 
 .project-image-two {
   background: repeating-linear-gradient(
-    135deg, #d7cbbb 0, #d7cbbb 1px,
-    #eee8df 1px, #eee8df 14px
+    135deg,
+    #d7cbbb 0,
+    #d7cbbb 1px,
+    #eee8df 1px,
+    #eee8df 14px
   );
 }
 
@@ -401,6 +486,10 @@ a {
 .project-info h3 {
   margin-top: 12px;
 }
+
+/* =========================
+   NOTES
+========================= */
 
 .notes {
   background: var(--cream);
@@ -426,6 +515,10 @@ a {
   color: #d3c4ae;
   padding-right: 7%;
 }
+
+/* =========================
+   CONTACT
+========================= */
 
 .contact {
   background: #292820;
@@ -454,6 +547,10 @@ a {
   color: #292820;
 }
 
+/* =========================
+   FOOTER
+========================= */
+
 .footer {
   background: var(--cream);
   padding: 28px 8%;
@@ -467,6 +564,10 @@ a {
   font-size: 10px;
   color: var(--muted);
 }
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
 
 @media (max-width: 850px) {
   .header {
@@ -546,67 +647,9 @@ a {
     flex-wrap: wrap;
     gap: 15px;
   }
-}
-.academic-position {
-  margin-top: -12px;
-  margin-bottom: 25px;
-}
 
-.academic-position p {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-  color: var(--ink);
-}
-
-.academic-position span {
-  display: block;
-  margin-top: 5px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: var(--accent);
-}
-.academic-position {
-  margin: 0 0 25px;
-}
-
-.academic-position p {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-  color: var(--ink);
-}
-
-.academic-position span {
-  display: block;
-  margin-top: 5px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: var(--accent);
-}
-/* DB PHOTONICS Brand Identity */
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  text-decoration: none;
-}
-
-.logo .logo-mark {
-  font-family: 'Playfair Display', serif;
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: -3px;
-  color: var(--ink);
-  line-height: 1;
-}
-
-.logo .logo-name {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 2.2px;
-  color: var(--ink);
-  white-space: nowrap;
+  .logo-name {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
 }
