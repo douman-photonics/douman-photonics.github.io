@@ -696,51 +696,57 @@ a {
 }
 
 
+
 /* =====================================
-   GLOBAL ANIMATED UNDERLINE
+   DB PHOTONICS — GLOBAL LINK ANIMATION
 ===================================== */
 
-a {
+a:not(.logo) {
   position: relative;
+  display: inline-block;
   text-decoration: none !important;
 }
 
 /* Animated underline */
 
-a::after {
+a:not(.logo)::after {
   content: "";
   position: absolute;
   left: 0;
   bottom: -5px;
   width: 100%;
   height: 1px;
-  background-color: var(--accent);
+  background: var(--accent);
   transform: scaleX(0);
-  transform-origin: left;
+  transform-origin: left center;
   transition: transform 0.35s ease;
+  pointer-events: none;
 }
 
-/* Hover animation */
+/* Hover */
 
-a:hover::after {
+a:not(.logo):hover::after {
   transform: scaleX(1);
 }
 
-/* Keyboard accessibility */
+/* Keyboard focus */
 
-a:focus-visible::after {
+a:not(.logo):focus-visible::after {
   transform: scaleX(1);
 }
 
-/* Keep logo clean */
+/* Active click */
 
-.logo::after {
-  display: none;
+a:not(.logo):active {
+  opacity: 0.75;
 }
 
-/* Keep filled buttons clean */
+/* Remove old static underlines */
 
-.button-primary::after,
-.button-light::after {
-  display: none;
+.header-link,
+.button-secondary,
+.project-intro a,
+.text-link {
+  border-bottom: none;
 }
+
