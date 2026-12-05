@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 
 
 /* =========================
@@ -133,7 +133,7 @@ button:active {
 }
 
 .logo-mark {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Calisto MT', 'Book Antiqua', Georgia, serif;
   font-size: 34px;
   font-weight: 600;
   letter-spacing: -3px;
@@ -200,7 +200,7 @@ button:active {
 }
 
 .hero h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Calisto MT', 'Book Antiqua', Georgia, serif;
   font-size: clamp(68px, 8vw, 112px);
   font-weight: 400;
   line-height: 1.04;
@@ -411,7 +411,7 @@ button:active {
   border-radius: 50%;
   background: #b6a48b;
   color: white;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Calisto MT', 'Book Antiqua', Georgia, serif;
   font-size: 38px;
   display: grid;
   place-items: center;
@@ -483,7 +483,7 @@ button:active {
 .section-heading h2,
 .notes h2,
 .contact h2 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Calisto MT', 'Book Antiqua', Georgia, serif;
   font-size: clamp(42px, 5vw, 65px);
   font-weight: 400;
   line-height: 1.2;
@@ -508,7 +508,7 @@ button:active {
 }
 
 .about-lead {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Calisto MT', 'Book Antiqua', Georgia, serif;
   font-size: clamp(23px, 2.4vw, 29px);
   line-height: 1.55;
   color: var(--ink);
@@ -584,7 +584,7 @@ button:active {
 
 .research-card h3,
 .project-info h3 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Calisto MT', 'Book Antiqua', Georgia, serif;
   font-size: 23px;
   font-weight: 400;
   margin-top: 35px;
@@ -736,7 +736,7 @@ button:active {
 }
 
 .project-info h3 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Calisto MT', 'Book Antiqua', Georgia, serif;
   font-size: 23px;
   font-weight: 400;
   line-height: 1.35;
@@ -774,7 +774,7 @@ button:active {
 }
 
 .notes-mark {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Calisto MT', 'Book Antiqua', Georgia, serif;
   font-size: 200px;
   color: #d3c4ae;
   padding-right: 7%;
