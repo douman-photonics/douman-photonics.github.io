@@ -686,3 +686,11 @@ a {
   color: var(--accent);
   transition: color .3s ease;
 }
+/* Enable text selection across the website */
+
+* {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
