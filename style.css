@@ -12,6 +12,10 @@
   --gold: #b69a72;
 }
 
+/* =========================
+   RESET & GLOBAL
+========================= */
+
 * {
   margin: 0;
   padding: 0;
@@ -35,6 +39,42 @@ a {
 }
 
 /* =========================
+   GLOBAL LINK ANIMATION
+========================= */
+
+a:not(.logo) {
+  position: relative;
+  text-decoration: none !important;
+}
+
+a:not(.logo)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .35s ease;
+  pointer-events: none;
+}
+
+a:not(.logo):hover::after,
+a:not(.logo):focus-visible::after {
+  transform: scaleX(1);
+}
+
+a:not(.logo):focus-visible {
+  outline: none;
+}
+
+a:not(.logo):active {
+  opacity: .75;
+}
+
+/* =========================
    HEADER & BRAND IDENTITY
 ========================= */
 
@@ -55,12 +95,17 @@ a {
   color: var(--ink);
 }
 
+.logo::after {
+  display: none;
+}
+
 .logo-mark {
   font-family: 'Playfair Display', serif;
   font-size: 34px;
   font-weight: 600;
   letter-spacing: -3px;
   line-height: 1;
+  color: var(--ink);
 }
 
 .logo-name {
@@ -69,6 +114,7 @@ a {
   font-weight: 600;
   letter-spacing: 2px;
   white-space: nowrap;
+  color: var(--ink);
 }
 
 .logo:hover .logo-mark {
@@ -85,16 +131,16 @@ a {
 .header-link {
   font-size: 12px;
   color: var(--muted);
-  transition: color .3s;
+  transition: color .3s ease;
 }
 
 .navigation a:hover,
 .header-link:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .header-link {
-  border-bottom: 1px solid var(--accent);
+  border-bottom: none;
   padding-bottom: 5px;
 }
 
@@ -169,17 +215,22 @@ a {
   margin-top: 35px;
 }
 
+/* =========================
+   HERO BUTTONS
+========================= */
+
 .button-primary,
 .button-light {
   padding: 14px 22px;
   background: var(--ink);
   color: white;
   font-size: 12px;
-  transition: background .3s;
+  transition: background .3s ease, transform .3s ease;
 }
 
 .button-primary:hover {
   background: var(--accent);
+  transform: translateY(-2px);
 }
 
 .button-secondary {
@@ -209,7 +260,8 @@ a {
   color: var(--accent);
 }
 
-.button-secondary:hover::after {
+.button-secondary:hover::after,
+.button-secondary:focus-visible::after {
   transform: scaleX(1);
 }
 
@@ -461,7 +513,7 @@ a {
 .project-intro a,
 .text-link {
   font-size: 12px;
-  border-bottom: 1px solid var(--accent);
+  border-bottom: none;
   padding-bottom: 6px;
 }
 
@@ -573,6 +625,12 @@ a {
   color: #292820;
 }
 
+.button-light:hover {
+  background: var(--gold);
+  color: white;
+  transform: translateY(-2px);
+}
+
 /* =========================
    FOOTER
 ========================= */
@@ -596,6 +654,7 @@ a {
 ========================= */
 
 @media (max-width: 850px) {
+
   .header {
     padding: 20px 6%;
     flex-wrap: wrap;
@@ -656,6 +715,7 @@ a {
 }
 
 @media (max-width: 500px) {
+
   .header-link {
     display: none;
   }
@@ -680,39 +740,9 @@ a {
   }
 }
 
-/* DB PHOTONICS — Brand Identity */
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: var(--ink);
-}
-
-.logo-mark {
-  font-family: 'Playfair Display', serif;
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: -3px;
-  line-height: 1;
-  color: var(--ink);
-}
-
-.logo-name {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2.5px;
-  white-space: nowrap;
-  color: var(--ink);
-}
-
-.logo:hover .logo-mark {
-  color: var(--accent);
-  transition: color .3s ease;
-}
-/* Enable text selection across the website */
+/* =========================
+   TEXT SELECTION
+========================= */
 
 * {
   -webkit-user-select: text;
@@ -720,59 +750,3 @@ a {
   -ms-user-select: text;
   user-select: text;
 }
-
-
-
-/* =====================================
-   DB PHOTONICS — GLOBAL LINK ANIMATION
-===================================== */
-
-a:not(.logo) {
-  position: relative;
-  display: inline-block;
-  text-decoration: none !important;
-}
-
-/* Animated underline */
-
-a:not(.logo)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -5px;
-  width: 100%;
-  height: 1px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.35s ease;
-  pointer-events: none;
-}
-
-/* Hover */
-
-a:not(.logo):hover::after {
-  transform: scaleX(1);
-}
-
-/* Keyboard focus */
-
-a:not(.logo):focus-visible::after {
-  transform: scaleX(1);
-}
-
-/* Active click */
-
-a:not(.logo):active {
-  opacity: 0.75;
-}
-
-/* Remove old static underlines */
-
-.header-link,
-.button-secondary,
-.project-intro a,
-.text-link {
-  border-bottom: none;
-}
-
