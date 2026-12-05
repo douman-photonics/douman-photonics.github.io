@@ -1110,9 +1110,10 @@ button:active {
   padding: 0;
 }
 
+
 /* ABOUT SECTION WITH PROFILE IMAGE */
 
-.about-content {
+.about {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   gap: 65px;
@@ -1124,6 +1125,7 @@ button:active {
   height: 480px;
   overflow: hidden;
   background: #e6ddce;
+  margin-top: 25px;
 }
 
 .profile-image {
@@ -1139,18 +1141,26 @@ button:active {
   transform: scale(1.05);
 }
 
-.about-text-content {
+.about-content {
+  padding-top: 0;
+  max-width: 720px;
   min-width: 0;
 }
 
+.about-content .section-heading {
+  margin-bottom: 30px;
+}
+
 @media (max-width: 850px) {
-  .about-content {
+  .about {
     grid-template-columns: 1fr;
     gap: 35px;
   }
 
   .about-photo {
-    height: 420px;
+    width: 100%;
     max-width: 380px;
+    height: 420px;
+    margin-top: 0;
   }
 }
