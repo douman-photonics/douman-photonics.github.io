@@ -653,3 +653,36 @@ a {
     letter-spacing: 1.5px;
   }
 }
+
+/* DB PHOTONICS — Brand Identity */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.logo-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -3px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.logo-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.logo:hover .logo-mark {
+  color: var(--accent);
+  transition: color .3s ease;
+}
