@@ -1096,3 +1096,16 @@ button:active {
   background: #49382F;
   color: #FFFFFF;
 }
+.navigation .dropdown {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.navigation .dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  line-height: normal;
+  margin: 0;
+  padding: 0;
+}
