@@ -877,27 +877,15 @@ button:active {
   }
 }
 
-/* PROJECT IMAGE */
+
+/* PROJECT IMAGE - FIXED LAYOUT */
+
 .project-image {
   position: relative;
-  overflow: hidden;
-}
-
-.project-image img {
-  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.project-card:hover .project-image img {
-  transform: scale(1.04);
-}
-.project-image {
-  position: relative;
+  height: 260px;
   overflow: hidden;
-  height: 240px;
+  background: var(--paper);
 }
 
 .project-image img {
@@ -905,12 +893,21 @@ button:active {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: var(--paper);
+  padding: 12px;
+  box-sizing: border-box;
 }
 
 .project-image span {
   position: absolute;
-  top: 15px;
-  left: 15px;
-  z-index: 2;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  display: inline-block;
+  padding: 7px 10px;
+  background: rgba(251, 249, 244, 0.92);
+  color: var(--ink);
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
 }
+
