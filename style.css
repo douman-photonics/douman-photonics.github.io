@@ -960,3 +960,22 @@ button:active {
   cursor: pointer !important;
   pointer-events: auto !important;
 }
+
+.project-image img.zoomable-image {
+  cursor: zoom-in !important;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 2;
+}
+
+.project-image span {
+  pointer-events: none;
+}
+
+.image-lightbox {
+  cursor: zoom-out;
+}
+
+.lightbox-close {
+  cursor: pointer;
+}
