@@ -1,7 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 
-
 /* =========================
    01. VARIABLES
 ========================= */
@@ -15,8 +14,9 @@
   --line: #ded8cd;
   --accent: #9a8061;
   --gold: #b69a72;
+  --header-bg: #30251F;
+  --header-text: #D8BFA5;
 }
-
 
 /* =========================
    02. RESET & GLOBAL
@@ -48,7 +48,6 @@ a {
   text-decoration: none;
 }
 
-
 /* =========================
    03. GLOBAL LINK ANIMATION
 ========================= */
@@ -78,7 +77,6 @@ a:not(.logo):not(.button-primary):not(.button-secondary):not(.button-light):focu
   transform: scaleX(1);
 }
 
-
 /* =========================
    04. FOCUS & CLICK FEEDBACK
 ========================= */
@@ -100,12 +98,6 @@ button:active {
   transform: scale(.97);
 }
 
-
-/* =========================
-   05. HEADER & BRAND
-========================= */
-
-
 /* =========================
    05. HEADER & BRAND
 ========================= */
@@ -116,26 +108,31 @@ button:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #30251F;
+  background: var(--header-bg);
   border-bottom: 1px solid #49382F;
+  position: relative;
+  z-index: 100;
 }
 
+/* LOGO */
 
 .logo {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: #D8BFA5;
+  color: var(--header-text);
+  flex-shrink: 0;
 }
 
 .logo::after {
-  display: none;
+  display: none !important;
 }
 
 .logo-symbol {
   width: 48px;
   height: 48px;
+  display: block;
   flex-shrink: 0;
   overflow: visible;
 }
@@ -144,18 +141,21 @@ button:active {
   font-family: 'Calisto MT', 'Book Antiqua', Georgia, serif;
   font-size: 43px;
   font-weight: 400;
-  fill: #D8BFA5;
+  fill: var(--header-text);
+  transition: fill .3s ease;
 }
 
 .logo-orbit {
   fill: none;
-  stroke: #D8BFA5;
-  stroke-width: 1.15;
+  stroke: var(--header-text);
+  stroke-width: 1.7;
   stroke-linecap: round;
+  transition: stroke .3s ease;
 }
 
 .logo-dot {
-  fill: #D8BFA5;
+  fill: var(--header-text);
+  transition: fill .3s ease;
 }
 
 .logo-name {
@@ -164,13 +164,8 @@ button:active {
   font-weight: 600;
   letter-spacing: 2px;
   white-space: nowrap;
-  color: #D8BFA5;
+  color: var(--header-text);
   transition: color .3s ease;
-}
-
-.logo:hover .logo-symbol,
-.logo:hover .logo-name {
-  color: #E8D5C1;
 }
 
 .logo:hover .logo-letter,
@@ -182,16 +177,22 @@ button:active {
   stroke: #E8D5C1;
 }
 
+.logo:hover .logo-name {
+  color: #E8D5C1;
+}
+
+/* NAVIGATION */
 
 .navigation {
   display: flex;
+  align-items: center;
   gap: 34px;
 }
 
 .navigation a,
 .header-link {
   font-size: 12px;
-  color: #D8BFA5;
+  color: var(--header-text);
   transition: color .3s ease;
 }
 
@@ -204,7 +205,67 @@ button:active {
   padding-bottom: 5px;
 }
 
+/* NOTES DROPDOWN */
 
+.navigation .dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.navigation .dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  line-height: normal;
+  margin: 0;
+  padding: 0;
+}
+
+.dropdown-arrow {
+  margin-left: 5px;
+  font-size: 12px;
+}
+
+.navigation .dropdown-menu {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: -15px;
+  min-width: 150px;
+  padding: 10px 0;
+  background: var(--header-bg);
+  border: 1px solid #49382F;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity .3s ease,
+    transform .3s ease,
+    visibility .3s ease;
+  z-index: 999;
+}
+
+.navigation .dropdown-menu a {
+  display: block;
+  padding: 12px 18px;
+  color: var(--header-text);
+  white-space: nowrap;
+}
+
+.navigation .dropdown:hover .dropdown-menu,
+.navigation .dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.navigation .dropdown-menu a:hover {
+  background: #49382F;
+  color: #FFFFFF;
+}
 
 /* =========================
    06. HERO SECTION
@@ -293,7 +354,6 @@ button:active {
   margin-right: 9px;
 }
 
-
 /* =========================
    07. BUTTONS
 ========================= */
@@ -357,33 +417,6 @@ button:active {
   transform: translateY(-2px);
 }
 
-
-/* ABOUT BUTTON */
-
-.hero-buttons .button-secondary,
-.hero-buttons .button-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 22px;
-  min-height: 45px;
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  text-decoration: none;
-  box-shadow: none;
-}
-
-.hero-buttons .button-secondary:hover,
-.hero-buttons .button-outline:hover {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-  transform: translateY(-2px);
-}
-
-
 /* =========================
    08. HERO VISUAL
 ========================= */
@@ -414,59 +447,20 @@ button:active {
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
 
-.visual-ring {
-  position: absolute;
-  border: 1px solid rgba(115, 98, 76, .35);
-  border-radius: 50%;
-  transform: rotate(-25deg);
+.research-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .7s ease;
 }
 
-.ring-one {
-  width: 270px;
-  height: 110px;
-}
-
-.ring-two {
-  width: 110px;
-  height: 270px;
-}
-
-.visual-center {
-  width: 85px;
-  height: 85px;
-  border-radius: 50%;
-  background: #b6a48b;
-  color: white;
-  font-family: 'Calisto MT', 'Book Antiqua', Georgia, serif;
-  font-size: 38px;
-  display: grid;
-  place-items: center;
-  z-index: 2;
-}
-
-.orb {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #8d765b;
-}
-
-.orb-one {
-  top: 30px;
-  left: 140px;
-}
-
-.orb-two {
-  bottom: 40px;
-  left: 45px;
-}
-
-.orb-three {
-  right: 20px;
-  top: 140px;
+.visual-art:hover .research-image {
+  transform: scale(1.3);
 }
 
 .visual-caption {
@@ -481,20 +475,18 @@ button:active {
   color: var(--muted);
 }
 
-
-
 /* =========================
    09. SEPARATOR
 ========================= */
 
 .separator {
-  background: #30251F;
+  background: var(--header-bg);
   border-top: 1px solid #49382F;
   border-bottom: 1px solid #49382F;
   padding: 20px 8%;
   display: flex;
   justify-content: space-between;
-  color: #D8BFA5;
+  color: var(--header-text);
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -519,7 +511,6 @@ button:active {
   letter-spacing: -1.5px;
 }
 
-
 /* =========================
    11. ABOUT
 ========================= */
@@ -527,12 +518,39 @@ button:active {
 .about {
   display: grid;
   grid-template-columns: .8fr 1.2fr;
-  gap: 90px;
+  gap: 65px;
+  align-items: start;
+}
+
+.about-photo {
+  width: 100%;
+  height: 480px;
+  overflow: hidden;
+  background: var(--sand);
+  margin-top: 25px;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform .7s ease;
+}
+
+.about-photo:hover .profile-image {
+  transform: scale(1.05);
 }
 
 .about-content {
-  padding-top: 25px;
+  padding-top: 0;
   max-width: 720px;
+  min-width: 0;
+}
+
+.about-content .section-heading {
+  margin-bottom: 30px;
 }
 
 .about-lead {
@@ -577,7 +595,6 @@ button:active {
   font-size: 12px;
   color: var(--ink);
 }
-
 
 /* =========================
    12. RESEARCH
@@ -633,7 +650,6 @@ button:active {
   color: var(--accent);
 }
 
-
 /* =========================
    13. PROJECTS
 ========================= */
@@ -660,9 +676,6 @@ button:active {
   white-space: nowrap;
 }
 
-
-/* PROJECT GRID */
-
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -676,7 +689,6 @@ button:active {
   flex-direction: column;
   min-width: 0;
 }
-
 
 /* PROJECT IMAGES */
 
@@ -716,7 +728,7 @@ button:active {
   z-index: 5;
   display: inline-block;
   padding: 7px 10px;
-  background: rgba(251, 249, 244, 0.92);
+  background: rgba(251, 249, 244, .92);
   color: var(--ink);
   font-size: 9px;
   letter-spacing: 1.2px;
@@ -724,15 +736,18 @@ button:active {
   pointer-events: none;
 }
 
+.project-image > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
 
 /* PROJECT BACKGROUNDS */
 
 .project-image-one {
-  background: radial-gradient(
-    circle at 50% 45%,
-    #c4b197,
-    #e6ded1 65%
-  );
+  background: radial-gradient(circle at 50% 45%, #c4b197, #e6ded1 65%);
 }
 
 .project-image-two {
@@ -746,13 +761,8 @@ button:active {
 }
 
 .project-image-three {
-  background: radial-gradient(
-    ellipse at 70% 40%,
-    #b8a58d,
-    #e8dfd1 70%
-  );
+  background: radial-gradient(ellipse at 70% 40%, #b8a58d, #e8dfd1 70%);
 }
-
 
 /* PROJECT TEXT */
 
@@ -771,13 +781,22 @@ button:active {
   margin: 0;
 }
 
+.project-info h3 a {
+  color: inherit;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.project-info h3 a:hover {
+  color: var(--accent);
+}
+
 .project-info p:last-child {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.9;
   margin: 0;
 }
-
 
 /* =========================
    14. NOTES
@@ -808,14 +827,13 @@ button:active {
   padding-right: 7%;
 }
 
-
 /* =========================
    15. CONTACT
 ========================= */
 
 .contact {
-  background: #292820;
-  color: #f5f1e9;
+  background: var(--ink);
+  color: var(--cream);
   padding: 110px 8%;
 }
 
@@ -834,7 +852,6 @@ button:active {
   color: #c3aa89;
 }
 
-
 /* =========================
    16. FOOTER
 ========================= */
@@ -845,6 +862,7 @@ button:active {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
 }
 
 .footer p,
@@ -852,7 +870,6 @@ button:active {
   font-size: 10px;
   color: var(--muted);
 }
-
 
 /* =========================
    17. IMAGE LIGHTBOX
@@ -863,7 +880,7 @@ button:active {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(25, 24, 21, 0.94);
+  background: rgba(25, 24, 21, .94);
   align-items: center;
   justify-content: center;
   padding: 40px;
@@ -881,7 +898,7 @@ button:active {
   width: auto;
   height: auto;
   object-fit: contain;
-  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 15px 60px rgba(0, 0, 0, .25);
 }
 
 .lightbox-close {
@@ -900,9 +917,8 @@ button:active {
   color: #c5aa83;
 }
 
-
 /* =========================
-   18. RESPONSIVE DESIGN
+   18. TABLET
 ========================= */
 
 @media (max-width: 850px) {
@@ -932,7 +948,14 @@ button:active {
 
   .about {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 35px;
+  }
+
+  .about-photo {
+    width: 100%;
+    max-width: 380px;
+    height: 420px;
+    margin-top: 0;
   }
 
   .section {
@@ -974,7 +997,6 @@ button:active {
   }
 }
 
-
 /* =========================
    19. MOBILE
 ========================= */
@@ -983,6 +1005,24 @@ button:active {
 
   .header-link {
     display: none;
+  }
+
+  .logo-symbol {
+    width: 42px;
+    height: 42px;
+  }
+
+  .logo-name {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .navigation {
+    gap: 10px;
+  }
+
+  .navigation a {
+    font-size: 11px;
   }
 
   .hero h1 {
@@ -1014,11 +1054,6 @@ button:active {
     gap: 15px;
   }
 
-  .logo-name {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-  }
-
   .lightbox-close {
     top: 12px;
     right: 18px;
@@ -1033,7 +1068,6 @@ button:active {
     max-height: 82vh;
   }
 }
-
 
 /* =========================
    20. ACCESSIBILITY
@@ -1052,162 +1086,4 @@ button:active {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-
-.research-image {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center;
-}
-.visual-art {
-  position: relative;
-  overflow: hidden;
-}
-
-.research-image {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.7s ease;
-}
-
-.visual-art:hover .research-image {
-  transform: scale(1.3);
-}
-
-/* NOTES DROPDOWN */
-
-.navigation .dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-.navigation .dropdown-menu {
-  display: block;
-  position: absolute;
-  top: 100%;
-  left: -15px;
-  min-width: 150px;
-  padding: 10px 0;
-  background: #30251F;
-  border: 1px solid #49382F;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity 0.3s ease,
-              transform 0.3s ease,
-              visibility 0.3s ease;
-  z-index: 999;
-}
-
-.navigation .dropdown-menu a {
-  display: block;
-  padding: 12px 18px;
-  color: #D8BFA5;
-  white-space: nowrap;
-}
-
-.navigation .dropdown:hover .dropdown-menu,
-.navigation .dropdown:focus-within .dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.navigation .dropdown-menu a:hover {
-  background: #49382F;
-  color: #FFFFFF;
-}
-.navigation .dropdown {
-  display: flex;
-  align-items: center;
-  height: 100%;
-}
-
-.navigation .dropdown-toggle {
-  display: inline-flex;
-  align-items: center;
-  line-height: normal;
-  margin: 0;
-  padding: 0;
-}
-
-
-/* ABOUT SECTION WITH PROFILE IMAGE */
-
-.about {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 65px;
-  align-items: start;
-}
-
-.about-photo {
-  width: 100%;
-  height: 480px;
-  overflow: hidden;
-  background: #e6ddce;
-  margin-top: 25px;
-}
-
-.profile-image {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center top;
-  transition: transform 0.7s ease;
-}
-
-.about-photo:hover .profile-image {
-  transform: scale(1.05);
-}
-
-.about-content {
-  padding-top: 0;
-  max-width: 720px;
-  min-width: 0;
-}
-
-.about-content .section-heading {
-  margin-bottom: 30px;
-}
-
-@media (max-width: 850px) {
-  .about {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .about-photo {
-    width: 100%;
-    max-width: 380px;
-    height: 420px;
-    margin-top: 0;
-  }
-}
-/* PROJECT GITHUB LINKS */
-
-.project-info h3 a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.project-info h3 a:hover {
-  color: var(--accent);
-}
-
-.project-image > a {
-  display: block;
-  width: 100%;
-  height: 100%;
-  color: inherit;
-  text-decoration: none;
 }
