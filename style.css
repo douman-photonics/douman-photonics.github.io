@@ -120,6 +120,7 @@ button:active {
   border-bottom: 1px solid #49382F;
 }
 
+
 .logo {
   display: inline-flex;
   align-items: center;
@@ -132,13 +133,29 @@ button:active {
   display: none;
 }
 
-.logo-mark {
+.logo-symbol {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.logo-letter {
   font-family: 'Calisto MT', 'Book Antiqua', Georgia, serif;
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: -3px;
-  line-height: 1;
-  color: #D8BFA5;
+  font-size: 43px;
+  font-weight: 400;
+  fill: #D8BFA5;
+}
+
+.logo-orbit {
+  fill: none;
+  stroke: #D8BFA5;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+
+.logo-dot {
+  fill: #D8BFA5;
 }
 
 .logo-name {
@@ -148,12 +165,23 @@ button:active {
   letter-spacing: 2px;
   white-space: nowrap;
   color: #D8BFA5;
-}
-
-.logo:hover .logo-mark {
-  color: #E8D5C1;
   transition: color .3s ease;
 }
+
+.logo:hover .logo-symbol,
+.logo:hover .logo-name {
+  color: #E8D5C1;
+}
+
+.logo:hover .logo-letter,
+.logo:hover .logo-dot {
+  fill: #E8D5C1;
+}
+
+.logo:hover .logo-orbit {
+  stroke: #E8D5C1;
+}
+
 
 .navigation {
   display: flex;
